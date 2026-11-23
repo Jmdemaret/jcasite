@@ -2,14 +2,23 @@
   "place_name": "Judo Club Anderlecht asbl",
   "place_url": "https://www.google.com/maps/place/?q=place_id:ChIJ22u18afGw0cRHu7iNfdBoQ4",
   "rating": 4.6,
-  "total": 43,
+  "total": 44,
   "reviews": [
+    {
+      "author": "Sam Sofia",
+      "rating": 5.0,
+      "text": "👍Un excellent club de judo ! Les enfants sont toujours accueillis avec bienveillance et professionnalisme. Les professeurs sont à l'écoute, pédagogues et très investis. On ressent une belle ambiance familiale et de belles valeurs, comme le respect, la discipline et le dépassement de soi. Mes enfants s'y sentent bien et prennent beaucoup de plaisir à chaque entraînement.\nMerci à toute l'équipe pour votre travail et votre engagement auprès des enfants. Je recommande vivement ! 😊",
+      "time": 1795019875,
+      "relative": "il y a 4 jours",
+      "profile_photo": "https://lh3.googleusercontent.com/a/ACg8ocKrN09FCfdSnP56TqXJub9XiQpGx4WwtPfKInMB9eb10TzwAA=s64-c-rp-mo-br100",
+      "language": "fr"
+    },
     {
       "author": "Hamz Memishaj",
       "rating": 5.0,
       "text": "",
       "time": 1793627835,
-      "relative": "il y a 2 semaines",
+      "relative": "il y a 3 semaines",
       "profile_photo": "https://lh3.googleusercontent.com/a-/ALV-UjUTebyUe0wfYTt7fnn02GX3r_XGlFTKoiFIDTJLQiJhl_q0EMBA=s64-c-rp-mo-ba12-br100",
       "language": "fr"
     },
@@ -36,7 +45,7 @@
       "rating": 5.0,
       "text": "Club familiale, avec un super apprentissage!",
       "time": 1781891245,
-      "relative": "Modifié il y a 4 mois",
+      "relative": "Modifié il y a 5 mois",
       "profile_photo": "https://lh3.googleusercontent.com/a/ACg8ocLXyoQZ158GgzJw-ZeElSbRUysmBs-St-JTvTRu3A2KTNpIHg=s64-c-rp-mo-ba12-br100",
       "language": "fr"
     },
@@ -45,7 +54,7 @@
       "rating": 5.0,
       "text": "",
       "time": 1778964179,
-      "relative": "il y a 5 mois",
+      "relative": "il y a 6 mois",
       "profile_photo": "https://lh3.googleusercontent.com/a-/ALV-UjU_GsJfeYXQrkBqF3DvJ-BPF0aNiHuy3v7pJJAnsHc6xFSvFI5t0Q=s64-c-rp-mo-br100",
       "language": "fr"
     },
@@ -63,7 +72,7 @@
       "rating": 5.0,
       "text": "Magnifique travail dans ce club bien caché derrière une vieille porte.",
       "time": 1771430135,
-      "relative": "il y a 8 mois",
+      "relative": "il y a 9 mois",
       "profile_photo": "https://lh3.googleusercontent.com/a-/ALV-UjUtO5J_bfIkBzJJZmm1fLaHDvKaEyde5DGSNMNdz25vOzyeMdRS=s64-c-rp-mo-ba12-br100",
       "language": "fr"
     },
@@ -151,9 +160,9 @@
   ],
   "period_months": 60,
   "pages_fetched": 5,
-  "returned_by_serpapi": 43,
-  "kept_recent": 16,
-  "cutoff_iso": "2021-12-12",
-  "fetched_at": 1794837875,
+  "returned_by_serpapi": 44,
+  "kept_recent": 17,
+  "cutoff_iso": "2021-12-19",
+  "fetched_at": 1795451759,
   "source": "serpapi"
 }
