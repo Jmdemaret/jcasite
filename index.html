@@ -428,8 +428,8 @@
     font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#fff;
     background:rgba(29,25,22,.7);backdrop-filter:blur(10px);padding:.5rem .9rem;border-radius:999px;
     display:flex;align-items:center;gap:.5rem;}
-  .hero-marker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--hinomaru);animation:pulse 1.8s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;box-shadow:0 0 12px var(--hinomaru);}}
+  /* Point fixe (plus de pulsation façon « enregistrement en direct ») */
+  .hero-marker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--hinomaru);}
 
   /* Bouton pause (WCAG 2.2.2) : met en pause la vidéo et toutes les boucles infinies.
      Les animations d'entrée ne sont pas visées (une annonce figée à 0 resterait invisible). */
@@ -440,7 +440,7 @@
   .motion-toggle svg{width:14px;height:14px;}
   .motion-toggle .i-play,.motion-paused .motion-toggle .i-pause{display:none;}
   .motion-paused .motion-toggle .i-play{display:block;}
-  .motion-paused .mq-track,.motion-paused .hero-photo,.motion-paused .hero-marker::before,
+  .motion-paused .mq-track,.motion-paused .hero-photo,
   .motion-paused .ann-status-imminent,.motion-paused #top-banner{animation-play-state:paused;}
   .motion-paused .a-important{animation-play-state:running,paused;} /* 1re = entrée, 2e = pulsation */
 
@@ -1006,7 +1006,7 @@
 
     <div class="reveal flex flex-wrap gap-4 mt-10">
       <a href="#pre-inscription" class="btn btn-primary" data-requires-section="preInscription">
-        <span data-text="hero.ctaPrimary">Pré-inscription rentrée</span>
+        <span data-text="hero.ctaPrimary">Pré-inscription</span>
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a href="#cours" class="btn btn-outline" data-text="hero.ctaSecondary" data-requires-section="cours">Voir les cours</a>
@@ -1039,7 +1039,7 @@
       <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
     </button>
-    <div class="hero-marker">LIVE · DOJO ANDERLECHT</div>
+    <div class="hero-marker">AU DOJO · ANDERLECHT</div>
   </div>
 </section>
 
@@ -1180,7 +1180,6 @@
     </div>
 
     <div class="grid md:grid-cols-3 gap-8" id="team-grid"></div>
-    <p class="text-center text-xs text-[#9a8f83] mt-10 font-mono tracking-widest reveal" data-text="equipe.footnote">Modifiez l'équipe depuis l'admin</p>
   </div>
 </section>
 
@@ -1194,7 +1193,7 @@
         <div class="label mb-8" data-text="actu.label">新着 — Actualités</div>
         <h2 class="display s-heading text-sumi-900" data-text-html="actu.title">Quoi de <em>neuf ?</em></h2>
       </div>
-      <p class="text-[#4a423b] max-w-md" data-text-html="actu.intro">Les dernières nouvelles du club — gérables depuis l'admin.</p>
+      <p class="text-[#4a423b] max-w-md" data-text-html="actu.intro">Les dernières nouvelles du club.</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6" id="news-grid"></div>
@@ -1216,7 +1215,6 @@
 
     <div class="ev-list reveal" id="ev-list"></div>
 
-    <p class="text-center text-xs text-[#9a8f83] mt-8 font-mono tracking-widest reveal">CALENDRIER ÉDITABLE VIA L'ADMIN</p>
   </div>
 </section>
 
@@ -1298,7 +1296,7 @@
   <div class="absolute right-0 top-0 w-[500px] h-[500px] rounded-full bg-hinomaru-600 opacity-[.04] blur-3xl"></div>
   <div class="max-w-5xl mx-auto px-6 lg:px-10">
     <div class="text-center mb-14 reveal">
-      <div class="label justify-center mb-8" data-text="preInscription.label">入会 — Pré-inscription rentrée</div>
+      <div class="label justify-center mb-8" data-text="preInscription.label">入会 — Pré-inscription</div>
       <h2 class="display s-heading text-sumi-900" data-text-html="preInscription.title">Réservez votre <em>place.</em></h2>
       <p class="mt-6 text-[#4a423b] max-w-xl mx-auto" data-text-html="preInscription.intro">Complétez cette pré-inscription, nous vous confirmerons disponibilité et horaire sous 48&nbsp;h. Aucun engagement financier à ce stade.</p>
     </div>
