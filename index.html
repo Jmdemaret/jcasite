@@ -17,6 +17,16 @@
 <meta name="geo.position" content="50.838389;4.306456" />
 <meta name="ICBM" content="50.838389, 4.306456" />
 <meta name="theme-color" content="#C8102E" />
+<script>
+  // Place des annonces mémorisée à la visite précédente (voir updateBH) : réservée avant le premier
+  // affichage, la page ne saute plus quand content.json arrive. Ignorée si la période ou la largeur a changé.
+  try{
+    const c = JSON.parse(localStorage.getItem('jca_bh')), d = new Date();
+    const t = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    if(c && c.bh > 0 && c.from <= t && t < c.until && Math.abs(c.w - innerWidth) < 40)
+      document.documentElement.style.setProperty('--bh', c.bh + 'px');
+  }catch(_){}
+</script>
 
 <link rel="canonical" href="https://judoclubanderlecht.be/" />
 
@@ -1921,7 +1931,17 @@ function updateBH(){
   const b = document.getElementById('top-banner');
   const a = document.getElementById('announcements');
   const hb = b && !b.classList.contains('hidden') ? b.offsetHeight : 0;
-  document.documentElement.style.setProperty('--bh', Math.max(hb, a ? a.offsetHeight : 0) + 'px');
+  const bh = Math.max(hb, a ? a.offsetHeight : 0);
+  document.documentElement.style.setProperty('--bh', bh + 'px');
+  // Mémorisé pour la visite suivante (relu en tête de page avant l'affichage) : valable jusqu'au
+  // prochain jour où une annonce apparaît ou disparaît (mêmes règles que computeAnnState)
+  if(!window._contentReady) return;
+  const today = _annToday();
+  const until = (CFG.announcements || []).flatMap(x => x.startDate ? [
+      _annAddDays(x.startDate, -(x.showDaysBefore != null ? +x.showDaysBefore : 7)),
+      _annAddDays(x.endDate || x.startDate, (x.showDaysAfter != null ? +x.showDaysAfter : 0) + 1)
+    ] : []).filter(d => d > today).sort()[0] || '9999-12-31';
+  try{ localStorage.setItem('jca_bh', JSON.stringify({from: today, until, w: innerWidth, bh})); }catch(_){}
 }
 addEventListener('resize', updateBH);
 
@@ -2092,7 +2112,8 @@ function openAlbumLightbox(alb){
     btn.type = 'button';
     btn.className = 'lb-thumb';
     btn.setAttribute('aria-label', `Agrandir la photo ${idx+1}${ph.title ? ' : ' + ph.title : ''}`);
-    btn.innerHTML = `<img src="${_esc(ph.img)}" alt="" loading="lazy"/>
+    // w/h enregistrés par l'admin : la place est réservée, la mosaïque ne se réorganise plus au chargement
+    btn.innerHTML = `<img src="${_esc(ph.img)}" ${ph.w && ph.h ? `width="${+ph.w}" height="${+ph.h}" ` : ''}alt="" loading="lazy"/>
       ${ph.title || ph.caption ? `<span class="lb-cap"><strong>${_esc(ph.title||'')}</strong>${ph.caption?` · ${_esc(ph.caption)}`:''}</span>` : ''}`;
     btn.addEventListener('click', () => openPhotoLightbox(idx));
     grid.appendChild(btn);
@@ -2559,6 +2580,7 @@ function initMap(){
 // ============ BOOT — fetch content.json then render everything ============
 (async()=>{
   await Promise.all([loadContent(), loadGoogleReviews()]);
+  window._contentReady = CFG !== DEFAULT_CONFIG; // vrai contenu chargé : updateBH peut mémoriser la place des annonces
   applySectionVisibility();
   applyTexts();
   initCounters();     // tôt : ne dépend que de CFG, ne doit pas rester à 0 si un init plus bas plante
