@@ -220,7 +220,7 @@
   }
   .ann-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;}
   .ann-pill{
-    flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:.62rem;
+    flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:.7rem;
     letter-spacing:.18em;text-transform:uppercase;font-weight:700;
     background:rgba(255,255,255,.18);padding:.2rem .55rem;border-radius:6px;
   }
@@ -277,7 +277,7 @@
     #announcements{padding:.35rem .35rem 0;}
     .ann-card{padding:.65rem 2.6rem .65rem .85rem;font-size:.85rem;gap:.6rem;}
     .ann-icon{width:30px;height:30px;}
-    .ann-pill{font-size:.55rem;}
+    .ann-pill{font-size:.65rem;}
     .ann-title{font-size:.92rem;}
     .ann-kanji{font-size:4.5rem;right:.3rem;}
   }
@@ -499,13 +499,16 @@
     background:rgba(29,25,22,.025);border:1px solid rgba(29,25,22,.05);
     display:flex;flex-direction:column;gap:.25rem;
     transition:.35s cubic-bezier(.2,.8,.2,1);transition-property:transform,border-color,background-color,box-shadow,opacity;
-    overflow:hidden;
+    overflow:hidden;container-type:inline-size;
   }
   .tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);}
   .tile:hover{transform:translateX(4px);border-color:var(--c);background:#fff;box-shadow:0 14px 30px -15px rgba(29,25,22,.18);}
   .tile .age{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--sumi);}
   .tile .time{font-family:'JetBrains Mono';font-size:.82rem;color:#4a423b;}
-  .tile .tag{position:absolute;top:1rem;right:1rem;font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);padding:.3rem .6rem;border-radius:999px;border:1px solid;background:rgba(255,255,255,.6);}
+  .tile .tag{position:absolute;top:1rem;right:1rem;font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);padding:.3rem .6rem;border-radius:999px;border:1px solid;background:rgba(255,255,255,.6);}
+  /* Créneau étroit (tablette, 3 colonnes : contenu ≈ 140 px) : le badge passe sous l'heure au lieu de recouvrir
+     l'âge. Seuil mesuré : « 7 – 10 ans » + « INITIATION » tiennent côte à côte dès ~190 px de contenu. */
+  @container (max-width:190px){ .tile .tag{position:static;align-self:flex-start;margin-top:.35rem;} }
   .tile.dim{opacity:.18;transform:none !important;}
 
   .age-chip{
@@ -897,7 +900,7 @@
   .tm-author .rl{font-size:.78rem;color:#7a6f64;display:flex;align-items:center;gap:.4rem;}
   .tm-stars{color:#F5B400;font-size:.82rem;letter-spacing:.05em;}
   .tm-google{
-    display:inline-flex;align-items:center;gap:.3rem;font-family:'JetBrains Mono';font-size:.62rem;
+    display:inline-flex;align-items:center;gap:.3rem;font-family:'JetBrains Mono';font-size:.7rem;
     padding:.18rem .5rem;border-radius:999px;background:rgba(40,102,194,.08);color:#2866C2;
     border:1px solid rgba(40,102,194,.2);text-transform:uppercase;letter-spacing:.12em;
   }
@@ -1003,7 +1006,7 @@
     </h1>
 
     <p class="reveal max-w-lg text-[#4a423b] text-lg leading-relaxed mt-8" data-text-html="hero.desc">
-      École traditionnelle fondée par Jean-Marc Demaret. Autodéfense, conscience de soi, rigueur et convivialité — Rue du Serment 54, 1070 Anderlecht.
+      École traditionnelle fondée par <span class="whitespace-nowrap">Jean-Marc Demaret</span>. Autodéfense, conscience de soi, rigueur et convivialité — Rue du Serment 54, 1070 Anderlecht.
     </p>
 
     <div class="reveal flex flex-wrap gap-4 mt-10">
@@ -1070,7 +1073,7 @@
           Tradition japonaise, <em>pratique moderne.</em>
         </h2>
         <p class="mt-10 text-lg leading-[1.7] text-[#4a423b] max-w-xl" data-text-html="club.p1">
-          Le Judo Club Anderlecht a ouvert ses portes en <strong>1977</strong>, fondé par <strong>Jean-Marc Demaret</strong>, élève du premier ceinture noire belge. Nos enseignants sont formés au sein même du club.
+          Le Judo Club Anderlecht a ouvert ses portes en <strong>1977</strong>, fondé par <strong class="whitespace-nowrap">Jean-Marc Demaret</strong>, élève du premier ceinture noire belge. Nos enseignants sont formés au sein même du club.
         </p>
         <p class="mt-4 text-base text-[#6b6158] max-w-xl" data-text-html="club.p2">
           Nous transmettons un judo fidèle aux codes traditionnels — <em>reigi</em>, <em>kata</em>, <em>randori</em> — et ouvert aux approches modernes de l'auto-défense et de la préparation physique.
