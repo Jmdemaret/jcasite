@@ -84,6 +84,8 @@ Le site est un **single-page** statique élégant (style éditorial japonisant) 
 | `favicon.svg` + `favicon-{16,32}.png` + `apple-touch-icon.png` + `icon-{192,512}.png` | Icônes du site |
 | `dojo.jpeg`, `logo.png`, `logo2.png` | Images principales (`logo2.png` reste l'URL du logo pour Schema.org) |
 | `logo2.webp` | Logo affiché (menu + pied de page), 480 px, ~42 Ko au lieu de 130 Ko |
+| `dojo-1600.webp` | Photo du dojo de la section « Le club » (93 Ko) ; `dojo.jpeg` reste pour l'affiche vidéo, og et Schema.org |
+| `404.html` | Page « introuvable » en français (chemins absolus, noindex), servie par GitHub Pages |
 | `tailwind.css` | CSS Tailwind **généré** (`npm run build:css`), remplace le CDN de démo depuis le 2026-12-01 |
 | `hero.mp4` | Vidéo hero (cinematic mode) |
 | `/images/` | Photos uploadées via admin (auto-organisées) |
@@ -102,6 +104,7 @@ Le site est un **single-page** statique élégant (style éditorial japonisant) 
 | `package.json` | Dépendances Netlify Functions + script `build:css` (Tailwind 3.4.17 via npx) |
 | `tailwind.config.js` | Thème Tailwind (couleurs, polices) ; `content: ['./index.html']` |
 | `netlify.toml` | Build config Netlify |
+| `_config.yml` | GitHub Pages (Jekyll) : exclut de la publication CLAUDE.md, README.md, outils et code Netlify (sinon `/CLAUDE` est indexé). Tout nouveau fichier interne à la racine doit y être ajouté |
 | `.gitignore` | Exclut `admin.html`, logos sources, `.claude/` |
 
 ### Backend serverless
@@ -355,6 +358,8 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 | **Albums (Phase 2) avec migration auto depuis gallery plat** | Permet de faire évoluer le modèle sans casser le contenu existant. |
 | **Bandeau catégorisé (Information / Horaires / Important)** | Un seul bandeau = simplicité. Catégorie pilote la couleur + l'animation. |
 | **Versioning local 1.000X** | Format compact lisible. Permet d'identifier un commit du site sans regarder git. |
+| **Pas d'`aggregateRating` dans le Schema.org** | Google interdit de baliser des avis repris d'un autre site (avis Google) et n'affiche pas d'étoiles pour un club qui balise ses propres avis. Les horaires du Schema.org sont recalculés depuis le planning (`syncSchemaHours`). |
+| **Regrouper les publications** | Le site Netlify (fonctions) est relié au dépôt : chaque push sur `main` = 1 déploiement = 15 crédits (plan gratuit 300/mois, cycle 21→20). Une règle `ignore` dans netlify.toml éviterait ces déploiements (proposée, pas encore appliquée). |
 
 ---
 

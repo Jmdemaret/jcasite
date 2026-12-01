@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) : fichiers du dépôt à NE PAS publier sur judoclubanderlecht.be.
+# Documentation interne, outils et code des fonctions Netlify n'ont rien à faire sur le site
+# (sinon Google indexe par ex. /CLAUDE). Le dépôt, lui, reste public sur GitHub.
+# Les fichiers commençant par « . » ou « _ » sont déjà exclus d'office.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - hello-test.txt
+  - sync-depuis-github.bat
+  - package.json
+  - tailwind.config.js
+  - netlify.toml
+  - netlify
+  - judoclubanderlecht
