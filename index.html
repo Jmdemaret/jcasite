@@ -1030,7 +1030,7 @@
   <!-- RIGHT : cinematic photo / video slot -->
   <div class="hero-right">
     <!-- Mode vidéo : si hero.mp4 présent, sinon fallback sur dojo.jpeg -->
-    <video class="hero-photo" autoplay muted loop playsinline preload="auto" poster="dojo.jpeg" aria-hidden="true" id="hero-video">
+    <video class="hero-photo" muted loop playsinline preload="none" poster="dojo.jpeg" aria-hidden="true" id="hero-video">
       <source src="hero.mp4" type="video/mp4" />
     </video>
     <div class="hero-right-veil"></div>
@@ -2439,6 +2439,12 @@ function initTestimonials(){
     div.setAttribute('aria-hidden', 'true');
     v.replaceWith(div);
   };
+  // Connexion lente ou économie de données : on garde la photo, la vidéo n'est jamais
+  // téléchargée (preload="none" et pas d'autoplay HTML : rien ne part avant play()).
+  // « Réduire les animations » : pas de lecture non plus, le bouton pause peut la lancer.
+  const c = navigator.connection;
+  if(c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) { fallback(); return; }
+  if(!REDUCED) v.play().catch(() => {});
   // Attacher l'error listener sur la dernière <source> : ne se déclenche
   // que quand toutes les sources précédentes ont déjà échoué
   const sources = v.querySelectorAll('source');
@@ -2446,7 +2452,8 @@ function initTestimonials(){
     sources[sources.length - 1].addEventListener('error', fallback, {once: true});
   }
   // Check différé : si après 8s aucune lecture possible, on bascule
-  setTimeout(() => {
+  // (seulement si la lecture a été lancée : avec preload="none", une vidéo jamais lancée a readyState 0)
+  if(!REDUCED) setTimeout(() => {
     if(v.readyState === 0 && v.networkState !== HTMLMediaElement.NETWORK_LOADING) {
       fallback();
     }
