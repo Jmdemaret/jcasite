@@ -2230,14 +2230,12 @@ function photoNav(dir){
 function initNews(){
   const grid=document.getElementById('news-grid');
   grid.innerHTML='';
-  const FULL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   (CFG.news||[]).forEach((n,i)=>{
-    const d=new Date(n.date);
     const el=document.createElement('article');
     el.className='news-card reveal';
     el.style.transitionDelay=(i*80)+'ms';
     el.innerHTML=`
-      <div class="news-date">${d.getDate()} ${FULL[d.getMonth()]} ${d.getFullYear()}</div>
+      <div class="news-date">${_annFmt(n.date,{day:'numeric',month:'long',year:'numeric'})}</div>
       <span class="news-tag">${n.tag}</span>
       <h3 class="news-title">${n.title}</h3>
       <p class="text-sm text-[#4a423b] mt-3 leading-relaxed">${n.body}</p>
@@ -2251,17 +2249,15 @@ function initNews(){
 function initEvents(){
   const list=document.getElementById('ev-list');
   list.innerHTML='';
-  const FULL=['janv','févr','mars','avril','mai','juin','juil','août','sept','oct','nov','déc'];
   (CFG.events||[]).sort((a,b)=>a.date.localeCompare(b.date)).forEach((e,i)=>{
-    const d=new Date(e.date);
     const row=document.createElement('div');
     row.className='ev-row reveal';
     row.style.transitionDelay=(i*40)+'ms';
     row.innerHTML=`
       <div class="ev-date">
-        <div class="m">${FULL[d.getMonth()]}</div>
-        <div class="d">${String(d.getDate()).padStart(2,'0')}</div>
-        <div class="y">${d.getFullYear()}</div>
+        <div class="m">${_annFmt(e.date,{month:'short'})}</div>
+        <div class="d">${_annFmt(e.date,{day:'2-digit'})}</div>
+        <div class="y">${_annFmt(e.date,{year:'numeric'})}</div>
       </div>
       <div class="ev-title">${e.title}</div>
       <div class="ev-type" data-type="${e.type}">${e.type}</div>
@@ -2367,7 +2363,7 @@ async function loadGoogleReviews(){
 
 function stars(n){
   const full='★★★★★';const empty='☆☆☆☆☆';
-  const k=Math.round(n||0);
+  const k=Math.ceil((n||0)-.5); // arrondi, mais 4,5 → 4 étoiles pleines (Math.round en affichait 5)
   return full.slice(0,k)+empty.slice(k);
 }
 
@@ -2443,7 +2439,7 @@ function initTestimonials(){
     const url = GOOGLE_REVIEWS.place_url || 'https://maps.google.com/?q=Rue+du+Serment+54+1070+Anderlecht';
     sum.innerHTML=`
       <a href="${url}" target="_blank" rel="noopener" class="tm-rating-summary">
-        <span class="big">${GOOGLE_REVIEWS.rating.toFixed(1)}</span>
+        <span class="big">${GOOGLE_REVIEWS.rating.toLocaleString('fr-BE',{minimumFractionDigits:1,maximumFractionDigits:1})}</span>
         <span class="s" aria-hidden="true">${stars(GOOGLE_REVIEWS.rating)}</span>
         <span class="text-xs text-[#7a6f64]">· ${GOOGLE_REVIEWS.total} avis Google</span>
       </a>`;
