@@ -1,8 +1,13 @@
 {
   "_meta": {
-    "version": "1.0061",
-    "publishedAt": "2026-12-01T20:48:16.165Z",
+    "version": "1.0062",
+    "publishedAt": "2026-12-01T21:23:29.912Z",
     "history": [
+      {
+        "version": "1.0062",
+        "date": "2026-12-01T21:23:29.912Z",
+        "summary": "Lien Facebook : adresse de la page au lieu du lien de partage"
+      },
       {
         "version": "1.0061",
         "date": "2026-12-01T20:48:16.165Z",
@@ -420,7 +425,7 @@
   "googleReviewsPeriodMonths": 60,
   "socials": {
     "facebook": {
-      "url": "https://www.facebook.com/share/1GmQrKPZ6E/?mibextid=wwXIfr",
+      "url": "https://www.facebook.com/judoclubanderlecht",
       "active": true
     },
     "instagram": {
