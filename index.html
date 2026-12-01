@@ -169,7 +169,10 @@
     --paper:#FBF6E9; --paper-warm:#F4EAD2;
     --sumi:#1D1916; --hinomaru:#C8102E; --royal:#6E4C92; --gold:#B99A5A;
   }
-  html,body{background:var(--paper);color:var(--sumi);font-family:'Inter',sans-serif;}
+  /* Police de secours calée sur la largeur d'Inter (mesuré : Inter = Arial × 1,065) : le texte garde
+     le même nombre de lignes quand Inter arrive, donc plus de saut de mise en page au chargement */
+  @font-face{font-family:'Inter fallback';src:local('Arial');size-adjust:106.5%;}
+  html,body{background:var(--paper);color:var(--sumi);font-family:'Inter','Inter fallback',sans-serif;}
   /* Décale le contenu vers le bas en fonction de la hauteur des annonces / bandeau */
   body{padding-top:var(--bh,0px);transition:padding-top .35s cubic-bezier(.2,.8,.2,1);}
 
@@ -2215,7 +2218,7 @@ function initNews(){
     el.style.transitionDelay=(i*80)+'ms';
     el.innerHTML=`
       <div class="news-date">${_annFmt(n.date,{day:'numeric',month:'long',year:'numeric'})}</div>
-      <span class="news-tag">${n.tag}</span>
+      ${n.tag ? `<span class="news-tag">${n.tag}</span>` : ''}
       <h3 class="news-title">${n.title}</h3>
       <p class="text-sm text-[#4a423b] mt-3 leading-relaxed">${n.body}</p>
     `;
@@ -2475,6 +2478,8 @@ function initTestimonials(){
 })();
 
 // ============ MAP (Leaflet) ============
+// Remplacée par initMap() ; d'ici là (ou si Leaflet ne charge pas), un clic sur un arrêt montre juste la carte
+window.flyToStop = () => document.getElementById('dojo-map').scrollIntoView({behavior:SMOOTH, block:'center'});
 function initMap(){
   const el = document.getElementById('dojo-map');
   if(!el || typeof L === 'undefined') return;
