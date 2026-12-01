@@ -1,8 +1,13 @@
 {
   "_meta": {
-    "version": "1.0060",
-    "publishedAt": "2026-10-01T21:50:01.613Z",
+    "version": "1.0061",
+    "publishedAt": "2026-12-01T20:48:16.165Z",
     "history": [
+      {
+        "version": "1.0061",
+        "date": "2026-12-01T20:48:16.165Z",
+        "summary": "Dimensions des photos enregistrées (11 photos)"
+      },
       {
         "version": "1.0060",
         "date": "2026-10-01T21:50:01.613Z",
@@ -509,36 +514,50 @@
       "photos": [
         {
           "img": "images/20260424-203141-elior.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Elior",
           "caption": "1er"
         },
         {
           "img": "images/20260424-203143-1-lila.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Lila",
           "caption": "2ème"
         },
         {
           "img": "images/20260424-203144-2-kadiatou.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Kadiatou",
           "caption": "2ème"
         },
         {
           "img": "images/20260424-203145-3-sacha-2-provincial.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Sacha",
           "caption": "2ème"
         },
         {
           "img": "images/20260424-203146-4-bilal.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Bilal",
           "caption": "3ème"
         },
         {
           "img": "images/20260424-203147-5-israe.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Israe",
           "caption": "3ème"
         },
         {
           "img": "images/20260424-203148-6-jacopo.jpg",
+          "w": 1440,
+          "h": 960,
           "title": "Jacopo",
           "caption": "3ème"
         }
@@ -554,11 +573,15 @@
       "photos": [
         {
           "img": "images/20260424-193813-kadiatou-regional.jpg",
+          "w": 1071,
+          "h": 1600,
           "title": "Kadiatou",
           "caption": ""
         },
         {
           "img": "images/20260424-193814-1-lila-regional.jpg",
+          "w": 1600,
+          "h": 1071,
           "title": "Lila",
           "caption": ""
         }
@@ -574,6 +597,8 @@
       "photos": [
         {
           "img": "images/20260424-192034-lila-3eme.jpg",
+          "w": 1600,
+          "h": 1200,
           "title": "Lila 3ème",
           "caption": "Podium -78 kg"
         }
@@ -589,6 +614,8 @@
       "photos": [
         {
           "img": "dojo.jpeg",
+          "w": 1920,
+          "h": 1440,
           "title": "Le tatami",
           "caption": "01 · DOJO"
         }
