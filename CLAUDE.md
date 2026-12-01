@@ -82,7 +82,9 @@ Le site est un **single-page** statique élégant (style éditorial japonisant) 
 | `CNAME` | Custom domain GitHub Pages : `judoclubanderlecht.be` |
 | `google84f0d08f9ecfa31a.html` | Verification Google Search Console |
 | `favicon.svg` + `favicon-{16,32}.png` + `apple-touch-icon.png` + `icon-{192,512}.png` | Icônes du site |
-| `dojo.jpeg`, `logo.png`, `logo2.png` | Images principales |
+| `dojo.jpeg`, `logo.png`, `logo2.png` | Images principales (`logo2.png` reste l'URL du logo pour Schema.org) |
+| `logo2.webp` | Logo affiché (menu + pied de page), 480 px, ~42 Ko au lieu de 130 Ko |
+| `tailwind.css` | CSS Tailwind **généré** (`npm run build:css`), remplace le CDN de démo depuis le 2026-12-01 |
 | `hero.mp4` | Vidéo hero (cinematic mode) |
 | `/images/` | Photos uploadées via admin (auto-organisées) |
 | `/sponsors/` | Logos partenaires (`anderlecht.svg`, `cocof.png`) |
@@ -97,7 +99,8 @@ Le site est un **single-page** statique élégant (style éditorial japonisant) 
 | Fichier | Rôle |
 |---|---|
 | `_gen_favicons.py` | Génère les PNG favicon depuis le SVG (Pillow) |
-| `package.json` | Dépendances Netlify Functions |
+| `package.json` | Dépendances Netlify Functions + script `build:css` (Tailwind 3.4.17 via npx) |
+| `tailwind.config.js` | Thème Tailwind (couleurs, polices) ; `content: ['./index.html']` |
 | `netlify.toml` | Build config Netlify |
 | `.gitignore` | Exclut `admin.html`, logos sources, `.claude/` |
 
@@ -378,6 +381,9 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ### Erreur "MissingBlobsEnvironmentError"
 → La fonction Netlify n'a pas `NETLIFY_BLOBS_TOKEN` configuré, ou il est expiré. Régénérer un PAT Netlify, mettre à jour env vars, **Clear cache and deploy**.
 
+### Une classe Tailwind ne fait rien
+→ `tailwind.css` ne contient que les classes trouvées dans `index.html` au moment du build. Après tout ajout/modif de classe : `npm run build:css` et committer `tailwind.css` avec `index.html`. Une classe Tailwind tapée dans un texte de l'admin (content.json) n'est **pas** générée : utiliser du style inline ou ajouter la classe dans `index.html`.
+
 ### Un kanji s'affiche dans une autre police
 → Shippori Mincho est chargée avec `&text=` (seulement les ~48 kanji du site, dans `index.html` `<head>`). Un nouveau kanji saisi dans l'admin doit être ajouté (encodé URL) à ce paramètre `text=`.
 
@@ -467,9 +473,10 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ### Modifier le code (HTML/CSS/JS)
 1. Édition `index.html` ou `admin.html`
 2. Validation syntaxe : `node -e "const fs=require('fs');const re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;const html=fs.readFileSync('index.html','utf8');let m;while((m=re.exec(html))){try{new Function(m[1])}catch(e){console.error(e.message)}}"`
-3. Test en preview local (juste ouvrir index.html dans le browser)
-4. Commit avec message conforme + footer Co-Authored-By
-5. `git pull --rebase && git push` (pull avant push, conflits fréquents avec workflow auto)
+3. Classes Tailwind ajoutées ou modifiées → `npm run build:css` (régénère `tailwind.css`, à committer)
+4. Test en preview local (juste ouvrir index.html dans le browser)
+5. Commit avec message conforme + footer Co-Authored-By
+6. `git pull --rebase && git push` (pull avant push, conflits fréquents avec workflow auto)
 
 ### Modifier les Netlify Functions
 1. Édition `netlify/functions/*.js`
@@ -496,4 +503,4 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 
 ---
 
-*Dernière mise à jour : 2026-10-05*
+*Dernière mise à jour : 2026-12-01*
