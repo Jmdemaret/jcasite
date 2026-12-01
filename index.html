@@ -460,9 +460,6 @@
   .display{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.02em;line-height:.95;font-variation-settings:"opsz" 144,"SOFT" 50;color:var(--sumi);}
   .display em{font-style:italic;font-weight:500;color:var(--hinomaru);}
 
-  .word{display:inline-block;overflow:hidden;padding-bottom:.04em;}
-  .word span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s;}
-  .word.in span{transform:none;opacity:1;}
 
   .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1);}
   .reveal.in{opacity:1;transform:none;}
@@ -498,7 +495,7 @@
     position:relative;padding:1.1rem 1.2rem 1.1rem 1.5rem;border-radius:14px;
     background:rgba(29,25,22,.025);border:1px solid rgba(29,25,22,.05);
     display:flex;flex-direction:column;gap:.25rem;
-    transition:.35s cubic-bezier(.2,.8,.2,1);transition-property:transform,border-color,background-color,box-shadow,opacity;cursor:pointer;
+    transition:.35s cubic-bezier(.2,.8,.2,1);transition-property:transform,border-color,background-color,box-shadow,opacity;
     overflow:hidden;
   }
   .tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);}
@@ -720,8 +717,8 @@
   .ribbon{position:absolute;top:-12px;right:20px;background:var(--hinomaru);color:#fff;font-family:'JetBrains Mono';font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;}
 
   /* ============ FAQ ============ */
-  .faq-item{border-bottom:1px solid rgba(29,25,22,.1);padding:1.5rem 0;cursor:pointer;}
-  .faq-item summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-family:'Fraunces',serif;font-size:1.25rem;font-weight:400;}
+  .faq-item{border-bottom:1px solid rgba(29,25,22,.1);padding:1.5rem 0;}
+  .faq-item summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-family:'Fraunces',serif;font-size:1.25rem;font-weight:400;cursor:pointer;}
   .faq-item summary::-webkit-details-marker{display:none;}
   .faq-item summary .plus{width:32px;height:32px;border-radius:50%;border:1px solid rgba(29,25,22,.15);display:grid;place-items:center;transition:.3s;transition-property:background-color,border-color,color,transform;flex-shrink:0;margin-left:1rem;}
   .faq-item[open] summary .plus{background:var(--hinomaru);color:#fff;border-color:var(--hinomaru);transform:rotate(45deg);}
@@ -994,8 +991,10 @@
     <div class="label reveal mb-8" data-text="hero.label">道場 — Dojo depuis 1977</div>
 
     <h1 class="display text-[10vw] md:text-[6.5vw] lg:text-[5.5rem] max-w-3xl">
-      <span class="block" data-text="hero.title1"><span class="word"><span>L'art</span></span> <span class="word"><span>du</span></span> <span class="word"><span>judo,</span></span></span>
-      <span class="block"><em data-text="hero.title2"><span class="word"><span>réinventé</span></span></em>
+      <!-- Même texte que content.json (texts.hero) : sinon l'ancien titre s'affiche puis saute au chargement.
+           Si le titre change dans l'admin, le recopier ici. -->
+      <span class="block" data-text="hero.title1">Club de Judo</span>
+      <span class="block"><em data-text="hero.title2">Traditionnel et Familial</em>
         <span class="inline-block align-baseline w-[.55em] h-[.55em] rounded-full bg-hinomaru-600 ml-3" style="transform:translateY(-.2em);box-shadow:0 0 40px rgba(200,16,46,.4);"></span>
       </span>
     </h1>
@@ -1304,13 +1303,13 @@
     <form id="preform" class="bg-white rounded-3xl p-8 md:p-12 border border-sumi-900/5 shadow-[0_40px_80px_-40px_rgba(29,25,22,.2)] reveal">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" />
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="field"><input type="text" id="pi-prenom" name="prenom" required placeholder=" "/><label for="pi-prenom">Prénom du judoka</label></div>
-        <div class="field"><input type="text" id="pi-nom" name="nom" required placeholder=" "/><label for="pi-nom">Nom</label></div>
+        <div class="field"><input type="text" id="pi-prenom" name="prenom" autocomplete="off" required placeholder=" "/><label for="pi-prenom">Prénom du judoka</label></div>
+        <div class="field"><input type="text" id="pi-nom" name="nom" autocomplete="family-name" required placeholder=" "/><label for="pi-nom">Nom</label></div>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="field"><input type="date" id="pi-date" name="date_naissance" required placeholder=" "/><label for="pi-date" class="!top-[-.7rem] !text-[.65rem] !text-hinomaru-600">Date de naissance</label></div>
+        <div class="field"><input type="date" id="pi-date" name="date_naissance" autocomplete="off" required placeholder=" "/><label for="pi-date" class="!top-[-.7rem] !text-[.65rem] !text-hinomaru-600">Date de naissance</label></div>
         <div class="field filled">
-          <select id="pi-groupe" name="groupe">
+          <select id="pi-groupe" name="groupe" autocomplete="off">
             <option value="">À déterminer</option>
             <option value="4-5">4 – 5 ans</option>
             <option value="5-7">5 – 7 ans</option>
@@ -1321,7 +1320,7 @@
           <label for="pi-groupe">Groupe souhaité</label>
         </div>
         <div class="field filled">
-          <select id="pi-niveau" name="niveau">
+          <select id="pi-niveau" name="niveau" autocomplete="off">
             <option value="debutant">Débutant</option>
             <option value="jaune">Ceinture jaune</option>
             <option value="orange">Ceinture orange</option>
@@ -1334,10 +1333,10 @@
         </div>
       </div>
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="field"><input type="email" id="pi-email" name="email" required placeholder=" "/><label for="pi-email">Email parent / contact</label></div>
-        <div class="field"><input type="tel" id="pi-tel" name="tel" required placeholder=" "/><label for="pi-tel">Téléphone</label></div>
+        <div class="field"><input type="email" id="pi-email" name="email" autocomplete="email" spellcheck="false" required placeholder=" "/><label for="pi-email">Email parent / contact</label></div>
+        <div class="field"><input type="tel" id="pi-tel" name="tel" autocomplete="tel" required placeholder=" "/><label for="pi-tel">Téléphone</label></div>
       </div>
-      <div class="field"><textarea rows="3" id="pi-msg" name="message" placeholder=" "></textarea><label for="pi-msg">Remarques (fratrie, questions, etc.)</label></div>
+      <div class="field"><textarea rows="3" id="pi-msg" name="message" autocomplete="off" placeholder=" "></textarea><label for="pi-msg">Remarques (fratrie, questions, etc.)</label></div>
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4">
         <p class="text-xs text-[#9a8f83] max-w-xs">Réponse sous 48&nbsp;h.</p>
         <button type="submit" class="btn btn-primary">Envoyer la pré-inscription
@@ -1405,21 +1404,21 @@
       <form id="contact-form" class="lg:col-span-7 bg-white rounded-3xl p-8 md:p-10 border border-sumi-900/5 shadow-[0_30px_60px_-30px_rgba(29,25,22,.15)] reveal">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" />
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="field"><input type="text" name="nom" id="f-nom" required placeholder=" " /><label for="f-nom">Nom</label></div>
-          <div class="field"><input type="email" name="email" id="f-email" required placeholder=" " /><label for="f-email">Email</label></div>
+          <div class="field"><input type="text" name="nom" id="f-nom" autocomplete="name" required placeholder=" " /><label for="f-nom">Nom</label></div>
+          <div class="field"><input type="email" name="email" id="f-email" autocomplete="email" spellcheck="false" required placeholder=" " /><label for="f-email">Email</label></div>
         </div>
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="field"><input type="tel" name="tel" id="f-tel" placeholder=" " /><label for="f-tel">Téléphone</label></div>
+          <div class="field"><input type="tel" name="tel" id="f-tel" autocomplete="tel" placeholder=" " /><label for="f-tel">Téléphone</label></div>
           <div class="field filled">
-            <select name="sujet" id="f-sujet">
+            <select name="sujet" id="f-sujet" autocomplete="off">
               <option value="essai">Cours d'essai</option><option value="inscription">Inscription</option><option value="horaires">Horaires</option><option value="autre">Autre</option>
             </select>
             <label for="f-sujet">Sujet</label>
           </div>
         </div>
-        <div class="field"><textarea rows="4" name="message" id="f-message" required placeholder=" "></textarea><label for="f-message">Message</label></div>
+        <div class="field"><textarea rows="4" name="message" id="f-message" autocomplete="off" required placeholder=" "></textarea><label for="f-message">Message</label></div>
         <div class="flex items-center justify-between pt-2">
-          <p class="text-xs text-[#9a8f83] max-w-xs">Réponse sous 24–48&nbsp;h.</p>
+          <p class="text-xs text-[#9a8f83] max-w-xs">Réponse sous <span class="whitespace-nowrap">24–48&nbsp;h</span>.</p>
           <button type="submit" class="btn btn-primary">Envoyer
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
@@ -2579,7 +2578,6 @@ function initMap(){
 
 // ============ REVEALS ============
 document.querySelectorAll('.reveal, .reveal-img').forEach(el=>io.observe(el));
-document.querySelectorAll('.word').forEach(w=>io.observe(w));
 
 // ============ COUNT UP ============
 // Lancé après le chargement de content.json : années depuis 1977 et nombre réel de créneaux
@@ -2745,6 +2743,8 @@ function mailtoFallback(form, subject){
   location.href=`mailto:${recipient}?subject=${subj}&body=${body}`;
 }
 
+const FORM_MAIL = '<a href="mailto:secretariat.judoclubanderlecht@gmail.com" class="underline">secretariat.<wbr>judoclubanderlecht<wbr>@gmail.com</a>';
+
 async function submitForm(form, subject){
   const scriptUrl = (CFG.forms?.scriptUrl || '').trim();
   const btn = form.querySelector('button[type=submit]');
@@ -2778,13 +2778,15 @@ async function submitForm(form, subject){
     try { json = await res.json(); } catch(_) {}
 
     if (res.ok && (!json || json.ok !== false)) {
-      showFormResult(form, true, 'Merci, nous vous répondrons sous 24–48 h.');
+      showFormResult(form, true, 'Merci, nous vous répondrons sous <span class="whitespace-nowrap">24–48 h</span>.');
     } else {
-      const msg = json?.error || 'Veuillez réessayer dans un moment.';
-      showFormResult(form, false, msg);
+      // Messages du serveur techniques/en anglais : on dit quoi faire à la place
+      showFormResult(form, false, res.status === 413
+        ? 'Votre message est trop long (5 000 caractères maximum) : raccourcissez-le puis réessayez.'
+        : "L'envoi n'a pas abouti. Réessayez dans un moment ou écrivez-nous à " + FORM_MAIL + '.');
     }
   } catch(err){
-    showFormResult(form, false, 'Erreur réseau : '+err.message);
+    showFormResult(form, false, 'Connexion impossible. Vérifiez votre connexion Internet puis réessayez, ou écrivez-nous à ' + FORM_MAIL + '.');
   } finally {
     if(btn){ btn.disabled=false; btn.innerHTML=origHtml; }
   }
