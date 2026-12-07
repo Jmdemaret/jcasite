@@ -2,14 +2,23 @@
   "place_name": "Judo Club Anderlecht asbl",
   "place_url": "https://www.google.com/maps/place/?q=place_id:ChIJ22u18afGw0cRHu7iNfdBoQ4",
   "rating": 4.6,
-  "total": 44,
+  "total": 45,
   "reviews": [
+    {
+      "author": "Amin ABBD",
+      "rating": 5.0,
+      "text": "",
+      "time": 1796218061,
+      "relative": "il y a 5 jours",
+      "profile_photo": "https://lh3.googleusercontent.com/a/ACg8ocK1wRGGJSTKZuxLdHN2Eo1mcXCOzpaMv5dVdK7oq_Qwrb50SnU=s64-c-rp-mo-br100",
+      "language": "fr"
+    },
     {
       "author": "Sam Sofia",
       "rating": 5.0,
       "text": "👍Un excellent club de judo ! Les enfants sont toujours accueillis avec bienveillance et professionnalisme. Les professeurs sont à l'écoute, pédagogues et très investis. On ressent une belle ambiance familiale et de belles valeurs, comme le respect, la discipline et le dépassement de soi. Mes enfants s'y sentent bien et prennent beaucoup de plaisir à chaque entraînement.\nMerci à toute l'équipe pour votre travail et votre engagement auprès des enfants. Je recommande vivement ! 😊",
       "time": 1795019875,
-      "relative": "il y a une semaine",
+      "relative": "il y a 2 semaines",
       "profile_photo": "https://lh3.googleusercontent.com/a/ACg8ocKrN09FCfdSnP56TqXJub9XiQpGx4WwtPfKInMB9eb10TzwAA=s64-c-rp-mo-br100",
       "language": "fr"
     },
@@ -18,7 +27,7 @@
       "rating": 5.0,
       "text": "",
       "time": 1793627835,
-      "relative": "il y a 4 semaines",
+      "relative": "il y a un mois",
       "profile_photo": "https://lh3.googleusercontent.com/a-/ALV-UjUTebyUe0wfYTt7fnn02GX3r_XGlFTKoiFIDTJLQiJhl_q0EMBA=s64-c-rp-mo-ba12-br100",
       "language": "fr"
     },
@@ -27,7 +36,7 @@
       "rating": 5.0,
       "text": "Super :-) Nos 3 enfants adorent les profs qui sont gentils et sympas et nous on est contents parce que les apprentissages sont sérieux.",
       "time": 1790945394,
-      "relative": "il y a un mois",
+      "relative": "il y a 2 mois",
       "profile_photo": "https://lh3.googleusercontent.com/a-/ALV-UjWiEumDpru3y8LGhEwNnev2X0cZGWKNLM2L02qnLEEV_s3LkNGI=s64-c-rp-mo-br100",
       "language": "fr"
     },
@@ -160,9 +169,9 @@
   ],
   "period_months": 60,
   "pages_fetched": 5,
-  "returned_by_serpapi": 44,
-  "kept_recent": 17,
-  "cutoff_iso": "2021-12-26",
-  "fetched_at": 1796059888,
+  "returned_by_serpapi": 45,
+  "kept_recent": 18,
+  "cutoff_iso": "2022-01-02",
+  "fetched_at": 1796665179,
   "source": "serpapi"
 }
